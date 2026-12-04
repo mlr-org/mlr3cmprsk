@@ -15,7 +15,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/mlr-org/mlr3cmprsk/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/mlr-org/mlr3cmprsk/blob/v0.0.9/DESCRIPTION)
 
 Zobolas J, Becker M, Bender A (2026). *mlr3cmprsk: Competing Risks
 Machine Learning for 'mlr3'*. R package version 0.0.9,
