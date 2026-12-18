@@ -99,8 +99,10 @@ Defaults to 2.</p></dd>
 <dd><p>(<code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric()</a></code> | <code>NULL</code>)<br>
 Desired observed cause probabilities, in cause order, with length <code>n_causes</code>.
 Every entry must be finite and strictly positive, and their sum must not exceed 1.
-The remaining probability specifies censoring; a sum of 1 disables censoring.
-These probabilities hold theoretically when <code>beta_sd = 0</code>, and are approximate with covariate effects.
+The remaining probability specifies censoring.
+A sum of 1 disables censoring.
+These probabilities are exact under the generating model when <code>beta_sd = 0</code>
+and serve as nominal targets when covariate effects are present.
 <code>NULL</code> uses <code>rep(0.8 / n_causes, n_causes)</code>, targeting 20% censoring
 and dividing the remaining 80% equally among the competing causes when <code>beta_sd = 0</code>.</p></dd>
 
@@ -141,7 +143,8 @@ Defaults to 0.3; zero disables covariate effects.</p></dd>
     <p>For each observation \(i\), the baseline covariates \(x_i\) are
 independent standard normal variables. Each cause \(k = 1, \ldots, K\)
 has a coefficient vector \(\beta_k\), whose elements are independently
-sampled from \(N(0, \mathrm{beta\_sd}^2)\).</p>
+sampled from \(N(0, \mathrm{beta\_sd}^2)\).
+Each coefficient vector is drawn once per simulation and shared across all observations.</p>
 <p>The cause-specific hazards follow a Weibull proportional hazards model:</p>
 <p>$$h_{ik}(t) = \gamma \lambda_k t^{\gamma - 1}
   \exp(x_i^\top \beta_k),$$</p>
@@ -191,7 +194,13 @@ proportions also vary due to random sampling.</p>
 reports the missing causes.
 Missing causes are more likely with small samples, rare causes, or heavy censoring,
 so try to adjust <code>n</code>, <code>event_probs</code>, or <code>n_causes</code> if necessary.
-Extreme parameter values producing invalid rates or event times also can result in an error.</p>
+Successful simulations are conditional on observing every cause, which can
+shift the expected event proportions in small samples or when a cause is rare.
+For example, with two observations and two causes, each successful simulation
+has one event per cause.</p>
+<p>Extreme parameter values can produce invalid rates or times.</p>
+<p>To avoid data leakage when creating a prediction task, use only the baseline covariates as features.
+The <a href="mlr_task_generators_cmprsk.html">competing risks task generator</a> does this automatically.</p>
 <p>Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducibility.</p>
     </div>
     <div class="section level2">

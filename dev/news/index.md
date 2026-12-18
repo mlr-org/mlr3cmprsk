@@ -2,6 +2,8 @@
 
 ## mlr3cmprsk (development version)
 
+- doc: improve documentation for task generator and sim_cmprsk().
+
 ## mlr3cmprsk 0.0.9
 
 CRAN release: 2026-12-17

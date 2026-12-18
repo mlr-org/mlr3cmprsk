@@ -8,10 +8,11 @@ baseline covariates.
 Uses
 [`sim_cmprsk()`](https://mlr3cmprsk.mlr-org.com/dev/reference/sim_cmprsk.md)
 to generate event times and causes from cause-specific Weibull
-proportional hazards, with independent right-censoring. The default
-`shape = 1` corresponds to constant cause-specific hazards (exponential
-event times), while other values allow increasing or decreasing hazards
-over time.
+proportional hazards, with independent right-censoring. Both `shape` and
+`rate` must be finite and strictly positive. The default `shape = 1`
+corresponds to constant cause-specific hazards (exponential event
+times), while other values allow increasing or decreasing hazards over
+time.
 
 See
 [`sim_cmprsk()`](https://mlr3cmprsk.mlr-org.com/dev/reference/sim_cmprsk.md)

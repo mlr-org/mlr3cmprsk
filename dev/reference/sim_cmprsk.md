@@ -45,11 +45,12 @@ sim_cmprsk(
   Desired observed cause probabilities, in cause order, with length
   `n_causes`. Every entry must be finite and strictly positive, and
   their sum must not exceed 1. The remaining probability specifies
-  censoring; a sum of 1 disables censoring. These probabilities hold
-  theoretically when `beta_sd = 0`, and are approximate with covariate
-  effects. `NULL` uses `rep(0.8 / n_causes, n_causes)`, targeting 20%
-  censoring and dividing the remaining 80% equally among the competing
-  causes when `beta_sd = 0`.
+  censoring. A sum of 1 disables censoring. These probabilities are
+  exact under the generating model when `beta_sd = 0` and serve as
+  nominal targets when covariate effects are present. `NULL` uses
+  `rep(0.8 / n_causes, n_causes)`, targeting 20% censoring and dividing
+  the remaining 80% equally among the competing causes when
+  `beta_sd = 0`.
 
 - shape:
 
@@ -105,7 +106,8 @@ A [data.table](https://rdrr.io/pkg/data.table/man/data.table.html) with
 For each observation \\i\\, the baseline covariates \\x_i\\ are
 independent standard normal variables. Each cause \\k = 1, \ldots, K\\
 has a coefficient vector \\\beta_k\\, whose elements are independently
-sampled from \\N(0, \mathrm{beta\\sd}^2)\\.
+sampled from \\N(0, \mathrm{beta\\sd}^2)\\. Each coefficient vector is
+drawn once per simulation and shared across all observations.
 
 The cause-specific hazards follow a Weibull proportional hazards model:
 
@@ -172,8 +174,18 @@ proportions also vary due to random sampling.
 The function errors if any cause is missing among the observed events,
 and reports the missing causes. Missing causes are more likely with
 small samples, rare causes, or heavy censoring, so try to adjust `n`,
-`event_probs`, or `n_causes` if necessary. Extreme parameter values
-producing invalid rates or event times also can result in an error.
+`event_probs`, or `n_causes` if necessary. Successful simulations are
+conditional on observing every cause, which can shift the expected event
+proportions in small samples or when a cause is rare. For example, with
+two observations and two causes, each successful simulation has one
+event per cause.
+
+Extreme parameter values can produce invalid rates or times.
+
+To avoid data leakage when creating a prediction task, use only the
+baseline covariates as features. The [competing risks task
+generator](https://mlr3cmprsk.mlr-org.com/dev/reference/mlr_task_generators_cmprsk.md)
+does this automatically.
 
 Use [`set.seed()`](https://rdrr.io/r/base/Random.html) for
 reproducibility.
