@@ -29,8 +29,10 @@ Defaults to 2.}
 \item{event_probs}{(\code{numeric()} | \code{NULL})\cr
 Desired observed cause probabilities, in cause order, with length \code{n_causes}.
 Every entry must be finite and strictly positive, and their sum must not exceed 1.
-The remaining probability specifies censoring; a sum of 1 disables censoring.
-These probabilities hold theoretically when \code{beta_sd = 0}, and are approximate with covariate effects.
+The remaining probability specifies censoring.
+A sum of 1 disables censoring.
+These probabilities are exact under the generating model when \code{beta_sd = 0}
+and serve as nominal targets when covariate effects are present.
 \code{NULL} uses \code{rep(0.8 / n_causes, n_causes)}, targeting 20\% censoring
 and dividing the remaining 80\% equally among the competing causes when \code{beta_sd = 0}.}
 
@@ -72,6 +74,7 @@ For each observation \eqn{i}, the baseline covariates \eqn{x_i} are
 independent standard normal variables. Each cause \eqn{k = 1, \ldots, K}
 has a coefficient vector \eqn{\beta_k}, whose elements are independently
 sampled from \eqn{N(0, \mathrm{beta\_sd}^2)}.
+Each coefficient vector is drawn once per simulation and shared across all observations.
 
 The cause-specific hazards follow a Weibull proportional hazards model:
 
@@ -139,7 +142,15 @@ The function errors if any cause is missing among the observed events, and
 reports the missing causes.
 Missing causes are more likely with small samples, rare causes, or heavy censoring,
 so try to adjust \code{n}, \code{event_probs}, or \code{n_causes} if necessary.
-Extreme parameter values producing invalid rates or event times also can result in an error.
+Successful simulations are conditional on observing every cause, which can
+shift the expected event proportions in small samples or when a cause is rare.
+For example, with two observations and two causes, each successful simulation
+has one event per cause.
+
+Extreme parameter values can produce invalid rates or times.
+
+To avoid data leakage when creating a prediction task, use only the baseline covariates as features.
+The \link[=mlr_task_generators_cmprsk]{competing risks task generator} does this automatically.
 
 Use \code{\link[=set.seed]{set.seed()}} for reproducibility.
 }

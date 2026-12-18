@@ -10,6 +10,7 @@ with numerical baseline covariates.
 
 Uses \code{\link[=sim_cmprsk]{sim_cmprsk()}} to generate event times and causes from cause-specific
 Weibull proportional hazards, with independent right-censoring.
+Both \code{shape} and \code{rate} must be finite and strictly positive.
 The default \code{shape = 1} corresponds to constant cause-specific hazards
 (exponential event times), while other values allow increasing or
 decreasing hazards over time.

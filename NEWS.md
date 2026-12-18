@@ -1,5 +1,7 @@
 # mlr3cmprsk (development version)
 
+* doc: improve documentation for task generator and sim_cmprsk().
+
 # mlr3cmprsk 0.0.9
 
 * Raised the minimum required version of `mlr3misc` to 0.24.0.

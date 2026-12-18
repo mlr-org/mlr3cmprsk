@@ -11,6 +11,7 @@
 #' independent standard normal variables. Each cause \eqn{k = 1, \ldots, K}
 #' has a coefficient vector \eqn{\beta_k}, whose elements are independently
 #' sampled from \eqn{N(0, \mathrm{beta\_sd}^2)}.
+#' Each coefficient vector is drawn once per simulation and shared across all observations.
 #'
 #' The cause-specific hazards follow a Weibull proportional hazards model:
 #'
@@ -78,7 +79,15 @@
 #' reports the missing causes.
 #' Missing causes are more likely with small samples, rare causes, or heavy censoring,
 #' so try to adjust `n`, `event_probs`, or `n_causes` if necessary.
-#' Extreme parameter values producing invalid rates or event times also can result in an error.
+#' Successful simulations are conditional on observing every cause, which can
+#' shift the expected event proportions in small samples or when a cause is rare.
+#' For example, with two observations and two causes, each successful simulation
+#' has one event per cause.
+#'
+#' Extreme parameter values can produce invalid rates or times.
+#'
+#' To avoid data leakage when creating a prediction task, use only the baseline covariates as features.
+#' The [competing risks task generator][mlr_task_generators_cmprsk] does this automatically.
 #'
 #' Use [set.seed()] for reproducibility.
 #'
@@ -93,8 +102,10 @@
 #' @param event_probs (`numeric()` | `NULL`)\cr
 #'   Desired observed cause probabilities, in cause order, with length `n_causes`.
 #'   Every entry must be finite and strictly positive, and their sum must not exceed 1.
-#'   The remaining probability specifies censoring; a sum of 1 disables censoring.
-#'   These probabilities hold theoretically when `beta_sd = 0`, and are approximate with covariate effects.
+#'   The remaining probability specifies censoring.
+#'   A sum of 1 disables censoring.
+#'   These probabilities are exact under the generating model when `beta_sd = 0`
+#'   and serve as nominal targets when covariate effects are present.
 #'   `NULL` uses `rep(0.8 / n_causes, n_causes)`, targeting 20% censoring
 #'   and dividing the remaining 80% equally among the competing causes when `beta_sd = 0`.
 #' @param shape (`numeric(1)`)\cr
@@ -145,16 +156,7 @@ sim_cmprsk = function(
     check_true(n >= n_causes),
     combine = "and"
   )
-  assert(
-    check_number(shape, lower = 0, finite = TRUE),
-    check_true(shape > 0),
-    combine = "and"
-  )
-  assert(
-    check_number(rate, lower = 0, finite = TRUE),
-    check_true(rate > 0),
-    combine = "and"
-  )
+  assert_weibull(shape, rate)
   assert_number(beta_sd, lower = 0, finite = TRUE)
   event_probs = event_probs %??% rep(0.8 / n_causes, n_causes)
   assert(check_cmprsk_event_probs(event_probs), .var.name = "event_probs")
@@ -240,7 +242,13 @@ sim_cmprsk = function(
   )
 }
 
-# Shared event probability validation
+assert_weibull = function(shape, rate) {
+  assert_number(shape, finite = TRUE)
+  assert_true(shape > 0)
+  assert_number(rate, finite = TRUE)
+  assert_true(rate > 0)
+}
+
 check_cmprsk_event_probs = function(x) {
   result = check_numeric(x, min.len = 2L, max.len = 5L, finite = TRUE, any.missing = FALSE)
 
