@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Provides a unified interface for right-censored competing risks tasks in 'mlr3'.
+Extends 'mlr3' to support machine learning with right-censored competing risks outcomes. Provides task, learner, prediction, and measure interfaces for model training, resampling, benchmarking, and evaluation. The built-in learners use the Aalen-Johansen estimator from 'survival' and the Fine-Gray subdistribution hazards model from 'cmprsk'. Includes performance measures computed with 'riskRegression', example datasets from 'survival', and a competing risks simulator based on Beyersmann et al. (2009) \doi{10.1002/sim.3516}.
 }
 \section{Package Options}{
 

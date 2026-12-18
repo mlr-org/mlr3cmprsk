@@ -11,8 +11,14 @@ Authors@R: c(
     person("Andrzej", "Galecki", , "agalecki@umich.edu", role = "ctb",
            comment = c(ORCID = "0000-0003-1542-4001"))
   )
-Description: Provides a unified interface for right-censored competing
-    risks tasks in 'mlr3'.
+Description: Extends 'mlr3' to support machine learning with right-censored
+    competing risks outcomes. Provides task, learner, prediction, and measure
+    interfaces for model training, resampling, benchmarking, and evaluation.
+    The built-in learners use the Aalen-Johansen estimator from 'survival' and
+    the Fine-Gray subdistribution hazards model from 'cmprsk'. Includes
+    performance measures computed with 'riskRegression', example datasets from
+    'survival', and a competing risks simulator based on
+    Beyersmann et al. (2009) <doi:10.1002/sim.3516>.
 License: MIT + file LICENSE
 URL: https://mlr3cmprsk.mlr-org.com, https://github.com/mlr-org/mlr3cmprsk
 BugReports: https://github.com/mlr-org/mlr3cmprsk/issues
