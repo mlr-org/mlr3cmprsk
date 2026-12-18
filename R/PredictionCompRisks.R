@@ -11,6 +11,8 @@
 #' hazard matrices.
 #' - The `task_type` is set to `"cmprsk"`.
 #'
+#' Learners should predict a zero CIF anchored at time 0 for each cause with no events in the training data.
+#'
 #' @section Raw predictions:
 #'
 #' A learner can provide alternative upstream predictions, such as all-cause

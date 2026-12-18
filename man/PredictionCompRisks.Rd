@@ -14,6 +14,8 @@ with one matrix (observations x times) per cause.
 hazard matrices.
 \item The \code{task_type} is set to \code{"cmprsk"}.
 }
+
+Learners should predict a zero CIF anchored at time 0 for each cause with no events in the training data.
 }
 \section{Raw predictions}{
 
